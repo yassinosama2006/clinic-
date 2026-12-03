@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Appointment Booking System</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header>
+  <h1 onclick="showPage('home')" style="cursor:pointer"> Care Clinic</h1>
+  <nav id="nav"></nav>
+</header>
+
+<main>
+
+  <!-- ===== Home Page ===== -->
+  <section id="home" class="page">
+    <div class="hero">
+      <h2>Your health, our priority</h2>
+      <p>Care Clinic brings together experienced doctors in many specialties.
+         Browse our doctors, choose a time that suits you and book your appointment online in a few clicks.</p>
+      <button onclick="showPage('doctors')">Browse Doctors</button>
+      <button class="light" onclick="showPage('register')">Create Account</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stDoctors">0</b><span>Doctors</span></div>
+      <div class="stat"><b id="stPatients">0</b><span>Patients</span></div>
+      <div class="stat"><b id="stAppts">0</b><span>Appointments</span></div>
+    </div>
+
+    <h3>Our Services</h3>
+    <div class="grid">
+      <div class="card"><div class="avatar">❤️</div><h3>Cardiology</h3><p>Heart check-ups, ECG and treatment plans.</p></div>
+      <div class="card"><div class="avatar">🧴</div><h3>Dermatology</h3><p>Skin, hair and cosmetic treatments.</p></div>
+      <div class="card"><div class="avatar">🧒</div><h3>Pediatrics</h3><p>Complete care for babies and children.</p></div>
+    </div>
+
+    <h3>How it works</h3>
+    <div class="card steps">
+      <p><b>1.</b> Create an account &nbsp; <b>2.</b> Choose your doctor &nbsp; <b>3.</b> Pick date &amp; time &nbsp; <b>4.</b> Come to the clinic 🎉</p>
+      <p class="hint">📍 Giza, Egypt &nbsp; | &nbsp; 🕘 Daily 09:00 - 15:00 &nbsp; | &nbsp; 📞 0100 000 0000</p>
+    </div>
+  </section>
+
+  <!-- ===== Login Page ===== -->
+  <section id="login" class="page">
+    <div class="card small">
+      <h2>Login</h2>
+      <input id="loginUser" placeholder="Username">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p class="hint">Demo: patient/123 &nbsp; doctor1/123 &nbsp; admin/123</p>
+      <p>Don't have an account? <a href="#" onclick="showPage('register'); return false;">Register here</a></p>
+    </div>
+  </section>
+
+  <!-- ===== Register Page (bigger form) ===== -->
+  <section id="register" class="page">
+    <div class="card">
+      <h2>Create a New Account</h2>
+      <div class="form-grid">
+        <div><label>Full name</label><input id="regName" placeholder="e.g. Ali Mohamed"></div>
+        <div><label>Username</label><input id="regUser" placeholder="e.g. ali123"></div>
+        <div><label>Email</label><input id="regEmail" type="email" placeholder="ali@mail.com"></div>
+        <div><label>Phone</label><input id="regPhone" placeholder="01XXXXXXXXX"></div>
+        <div><label>Age</label><input id="regAge" type="number" min="1" max="120"></div>
+        <div><label>Gender</label>
+          <select id="regGender"><option>Male</option><option>Female</option></select></div>
+        <div><label>City</label><input id="regCity" placeholder="e.g. Giza"></div>
+        <div><label>Blood type</label>
+          <select id="regBlood"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+        <div><label>Password</label><input id="regPass" type="password"></div>
+        <div><label>Confirm password</label><input id="regPass2" type="password"></div>
+      </div>
+      <button onclick="register()">Create Account</button>
+      <p>Already have an account? <a href="#" onclick="showPage('login'); return false;">Login</a></p>
+    </div>
+  </section>
+
+  <!-- ===== Patient Dashboard ===== -->
+  <section id="patientDash" class="page">
+    <h2 id="welcome"></h2>
+    <div class="stats">
+      <div class="stat"><b id="upCount">0</b><span>My Appointments</span></div>
+      <div class="stat"><b id="nextAppt">-</b><span>Next Appointment</span></div>
+    </div>
+    <div class="card" id="profileInfo"></div>
+    <button onclick="showPage('doctors')">Find a Doctor</button>
+    <button onclick="showPage('myAppointments')">My Appointments</button>
+  </section>
+
+  <!-- ===== Doctors List ===== -->
+  <section id="doctors" class="page">
+    <h2>Our Doctors</h2>
+    <input id="search" placeholder="Search by name or specialty..." oninput="renderDoctors()">
+    <div id="doctorsList" class="grid"></div>
+  </section>
+
+  <!-- ===== Doctor Profile ===== -->
+  <section id="doctorProfile" class="page">
+    <div class="card" id="profileBox"></div>
+  </section>
+
+  <!-- ===== Booking ===== -->
+  <section id="booking" class="page">
+    <div class="card small">
+      <h2>Book Appointment</h2>
+      <p>Doctor: <b id="bookDoctor"></b></p>
+      <p>Fee: <b id="bookPrice"></b> EGP</p>
+      <label>Date</label>
+      <input id="bookDate" type="date" onchange="renderSlots()">
+      <label>Available slots</label>
+      <div id="slots"></div>
+      <label>Reason for visit</label>
+      <input id="bookReason" placeholder="e.g. Chest pain, check-up...">
+      <button onclick="confirmBooking()">Confirm Booking</button>
+    </div>
+  </section>
+
+  <!-- ===== My Appointments ===== -->
+  <section id="myAppointments" class="page">
+    <h2>My Appointments</h2>
+    <div id="myList"></div>
+  </section>
+
+  <!-- ===== Doctor Dashboard ===== -->
+  <section id="doctorDash" class="page">
+    <h2 id="docWelcome"></h2>
+    <div class="stats" id="docStats"></div>
+    <div id="docList"></div>
+  </section>
+
+  <!-- ===== Admin Dashboard ===== -->
+  <section id="adminDash" class="page">
+    <h2>Admin Dashboard</h2>
+    <div class="stats" id="adminStats"></div>
+
+    <div class="card">
+      <h3>Add Doctor</h3>
+      <div class="form-grid">
+        <div><input id="newDocName" placeholder="Doctor name"></div>
+        <div><input id="newDocSpec" placeholder="Specialty"></div>
+        <div><input id="newDocExp" type="number" placeholder="Years of experience"></div>
+        <div><input id="newDocPrice" type="number" placeholder="Fee (EGP)"></div>
+      </div>
+      <button onclick="addDoctor()">Add Doctor</button>
+    </div>
+
+    <h3>Doctors</h3>
+    <div id="adminDoctors"></div>
+    <h3>Patients</h3>
+    <div id="adminPatients"></div>
+    <h3>All Appointments</h3>
+    <div id="adminAppts"></div>
+  </section>
+
+</main>
+
+<!-- Edit window (used by the admin) -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <div id="modalFields"></div>
+    <button onclick="editSave()">Save</button>
+    <button class="gray" onclick="closeEdit()">Cancel</button>
+  </div>
+</div>
+
+<footer>© 2026 Care Clinic - Student Project</footer>
+
+<script src="./indexx.js"></script>
+</body>
+</html>
